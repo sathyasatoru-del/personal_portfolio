@@ -6,7 +6,7 @@ A responsive single-page portfolio for Ros Monycheysattia, a third-year Computer
 
 - Vue 3 with Composition API and `<script setup>`
 - Vite
-- Tailwind CSS v4 with the Vite plugin
+- Custom CSS
 - JavaScript
 - Font Awesome
 - Google Fonts: Space Grotesk and Inter
@@ -70,3 +70,4 @@ Certificate 1 is configured to use `/image/year1.jpg`. Put that file at `public/
 - Change colors, spacing, responsive layouts, and typography in `src/style.css`.
 
 The contact form validates its fields in the browser, but it is a frontend demonstration only; it does not send or store messages. The theme choice is saved in browser local storage. The supplied PC Store Live Demo opens the configured Vercel site in a new tab. Other missing social and repository links are clearly marked as placeholders.
+# personal_portfolio
