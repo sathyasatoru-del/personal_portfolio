@@ -9,7 +9,7 @@ const imageLoaded = ref(false)
   <div class="portrait-frame">
     <div class="portrait-accent" aria-hidden="true"></div>
     <div class="portrait-image-wrap">
-      <img v-if="!imageFailed" :src="'../public/images/my-pf.jpg'" alt="Portrait of Ros Monycheysattia" class="portrait-image" :class="{ loaded: imageLoaded }" @load="imageLoaded = true" @error="imageFailed = true" />
+      <img v-if="!imageFailed" :src="'../public/images/pf.jpg'" alt="Portrait of Ros Monycheysattia" class="portrait-image" :class="{ loaded: imageLoaded }" @load="imageLoaded = true" @error="imageFailed = true" />
       <div v-if="imageFailed || !imageLoaded" class="portrait-placeholder" aria-label="Profile photo placeholder">
         <font-awesome-icon :icon="['fas', 'user']" />
         <span>ADD YOUR PORTRAIT</span>
