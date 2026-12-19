@@ -6,7 +6,7 @@ export const projects = [
   description:
     'My first web development project, built as the final course project at ETEC Center. A responsive PC e-commerce website developed using HTML, CSS, JavaScript, and Vue.js, featuring a modern interface for browsing computer products.',
   technologies: ['HTML', 'CSS', 'JavaScript', 'Vue.js', 'Tailwind CSS','Rest API'],
-  image: '../public/images/pc-store.png',
+  image: '/images/pc.jpg',
   imageAlt: 'PC Store project screenshot',
   demo: 'https://pc-store-1ygd.vercel.app/',
   repository: 'https://github.com/sathyasatoru-del/pc-store.git',
