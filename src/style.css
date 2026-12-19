@@ -1711,3 +1711,151 @@ button {
     transform: none;
   }
 }
+
+/* Give interface icons a small, consistent palette of their own. */
+.theme-toggle[aria-label='Switch to dark theme'] svg {
+  color: #7c3aed;
+}
+.theme-toggle[aria-label='Switch to light theme'] svg {
+  color: #f59e0b;
+}
+.menu-toggle svg {
+  color: #2563eb;
+}
+.button-primary svg {
+  color: #fff;
+}
+.button-outline svg {
+  color: #0e8b83;
+}
+.hero-socials a:nth-of-type(1) svg {
+  color: #181717;
+}
+.footer-socials a:nth-child(1) svg {
+  color: #f0f6fc;
+}
+.site-shell[data-theme='dark'] .hero-socials a:nth-of-type(1) svg {
+  color: #f0f6fc;
+}
+.hero-socials a:nth-of-type(2) svg,
+.footer-socials a:nth-child(2) svg {
+  color: #0866ff;
+}
+.hero-socials a:nth-of-type(3) svg,
+.footer-socials button svg {
+  color: #26a5e4;
+}
+.hero-socials a:hover svg,
+.footer-socials a:hover svg,
+.footer-socials button:hover svg {
+  filter: brightness(1.2);
+}
+.note-top span,
+.note-top span svg {
+  color: #0e5cc2;
+}
+.portrait-index i {
+  color: #c026d3;
+}
+.visual-cross {
+  color: #7c3aed;
+}
+.scroll-cue svg {
+  color: #e07a18;
+}
+.highlight-row:nth-child(1) .highlight-icon {
+  color: #7c3aed;
+  background: color-mix(in srgb, #7c3aed 9%, var(--surface));
+}
+.highlight-row:nth-child(2) .highlight-icon {
+  color: #078b91;
+  background: color-mix(in srgb, #078b91 9%, var(--surface));
+}
+.highlight-row:nth-child(3) .highlight-icon {
+  color: #e07a18;
+  background: color-mix(in srgb, #e07a18 9%, var(--surface));
+}
+.highlight-row:nth-child(1) .highlight-arrow {
+  color: #7c3aed;
+}
+.highlight-row:nth-child(2) .highlight-arrow {
+  color: #078b91;
+}
+.highlight-row:nth-child(3) .highlight-arrow {
+  color: #e07a18;
+}
+.skill-group:nth-child(1) .skill-group-head svg:last-child {
+  color: #0e8b83;
+}
+.skill-group:nth-child(2) .skill-group-head svg:last-child {
+  color: #e05252;
+}
+.skill-group:nth-child(3) .skill-group-head svg:last-child {
+  color: #4479a1;
+}
+.skill-group:nth-child(4) .skill-group-head svg:last-child {
+  color: #7952b3;
+}
+.project-placeholder > svg {
+  color: #8b5cf6;
+}
+.image-open svg {
+  color: #0e8b83;
+}
+.image-open:hover svg {
+  color: #fff;
+}
+.text-link svg {
+  color: #0e8b83;
+}
+.text-link[title='Repository link to be added'] svg {
+  color: #181717;
+}
+.text-link-github svg {
+  color: #181717;
+}
+.site-shell[data-theme='dark'] .text-link-github svg {
+  filter: brightness(0) invert(1);
+}
+.certificate-placeholder svg {
+  color: #e09a19;
+}
+.certificate-link svg {
+  color: #0e5cc2;
+}
+.timeline-marker svg {
+  color: #fff;
+}
+.contact-detail:nth-child(2) a svg {
+  color: #53c7ef;
+}
+.contact-detail:nth-child(3) a svg {
+  color: #c5d0ff;
+}
+.contact-detail:nth-child(4) a svg {
+  color: #7db5ff;
+}
+.contact-form .button-primary svg {
+  color: #fff;
+}
+.back-top svg {
+  color: #f0ae4b;
+}
+.modal-close svg {
+  color: #e05252;
+}
+.modal-actions .button-outline svg {
+  color: #0e8b83;
+}
+.modal-actions .button-primary svg {
+  color: #fff;
+}
+.modal-image-placeholder svg {
+  color: #e09a19;
+}
+.portrait-placeholder svg {
+  color: #8b5cf6;
+}
+.site-shell[data-theme='dark'] .skill-item-github svg {
+  filter: brightness(0) invert(1);
+}

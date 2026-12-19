@@ -14,7 +14,14 @@ import { skillGroups } from '../data/skills.js'
         <article v-for="group in skillGroups" :key="group.number" class="skill-group" data-reveal>
           <div class="skill-group-head"><span>{{ group.number }}</span><h3>{{ group.category }}</h3><font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" /></div>
           <div class="skill-list">
-            <div v-for="skill in group.skills" :key="skill.name" class="skill-item"><font-awesome-icon :icon="skill.icon" /><span>{{ skill.name }}</span></div>
+            <div
+              v-for="skill in group.skills"
+              :key="skill.name"
+              class="skill-item"
+              :class="{ 'skill-item-github': skill.name === 'GitHub' }">
+              <font-awesome-icon :icon="skill.icon" :style="{ color: skill.color }" />
+              <span>{{ skill.name }}</span>
+            </div>
           </div>
         </article>
       </div>

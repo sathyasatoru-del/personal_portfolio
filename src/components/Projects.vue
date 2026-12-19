@@ -84,7 +84,7 @@ const markFailed = (id) => {
             >
             <a
               v-if="project.repository"
-              class="text-link"
+              class="text-link text-link-github"
               :href="project.repository"
               target="_blank"
               rel="noopener noreferrer"
@@ -92,7 +92,7 @@ const markFailed = (id) => {
             /></a>
             <span
               v-else
-              class="text-link text-link-muted"
+              class="text-link text-link-muted text-link-github"
               title="Repository link to be added"
               >GitHub <font-awesome-icon :icon="['fab', 'github']" />
               <small>Link to be added</small></span
