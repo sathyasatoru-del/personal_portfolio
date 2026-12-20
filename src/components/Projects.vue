@@ -76,27 +76,28 @@ const markFailed = (id) => {
               >Live demo
               <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']"
             /></a>
-            <span
-              v-else
-              class="text-link-muted not-hosting"
-              title=""><p class="not-hosting-copy"><strong class="not-hosting-label">Not Hosting </strong></p>
-             </span
-            >
+            <span v-else class="text-link-muted not-hosting" title=""
+              ><p class="not-hosting-copy">
+                <strong class="not-hosting-label">Not Hosting </strong>
+              </p>
+            </span>
             <a
               v-if="project.repository"
               class="text-link text-link-github"
               :href="project.repository"
               target="_blank"
               rel="noopener noreferrer"
-              >GitHub<font-awesome-icon :icon="['fab', 'github']"
-            /></a>
-            <span
-              v-else
-              class="text-link text-link-muted text-link-github"
-              title="Repository link to be added"
-              >GitHub <font-awesome-icon :icon="['fab', 'github']" />
-              <small>Link to be added</small></span
-            >
+              >GitHub<font-awesome-icon :icon="['fab', 'github']" />
+              <a
+                v-if="project.repository"
+                class="text-link"
+                :href="project.repository"
+                target="_blank"
+                rel="noopener noreferrer">
+                <font-awesome-icon
+                  :icon="['fas', 'arrow-up-right-from-square']"
+              /></a>
+            </a>
           </div>
         </div>
       </article>

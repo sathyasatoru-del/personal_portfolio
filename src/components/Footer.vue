@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 
 const links = [
   { id: 'about', label: 'About' },
@@ -10,32 +10,32 @@ const links = [
   { id: 'contact', label: 'Contact' },
 ];
 
-const showTelegramQr = ref(false)
-const telegramTrigger = ref(null)
-const telegramCloseButton = ref(null)
+const showTelegramQr = ref(false);
+const telegramTrigger = ref(null);
+const telegramCloseButton = ref(null);
 
 const openTelegramQr = async () => {
-  showTelegramQr.value = true
-  document.body.classList.add('modal-open')
-  await nextTick()
-  telegramCloseButton.value?.focus()
-}
+  showTelegramQr.value = true;
+  document.body.classList.add('modal-open');
+  await nextTick();
+  telegramCloseButton.value?.focus();
+};
 
 const closeTelegramQr = () => {
-  showTelegramQr.value = false
-  document.body.classList.remove('modal-open')
-  nextTick(() => telegramTrigger.value?.focus())
-}
+  showTelegramQr.value = false;
+  document.body.classList.remove('modal-open');
+  nextTick(() => telegramTrigger.value?.focus());
+};
 
 const handleDialogKeydown = (event) => {
-  if (event.key === 'Escape' && showTelegramQr.value) closeTelegramQr()
-}
+  if (event.key === 'Escape' && showTelegramQr.value) closeTelegramQr();
+};
 
-onMounted(() => window.addEventListener('keydown', handleDialogKeydown))
+onMounted(() => window.addEventListener('keydown', handleDialogKeydown));
 onUnmounted(() => {
-  window.removeEventListener('keydown', handleDialogKeydown)
-  document.body.classList.remove('modal-open')
-})
+  window.removeEventListener('keydown', handleDialogKeydown);
+  document.body.classList.remove('modal-open');
+});
 </script>
 
 <template>
@@ -44,7 +44,7 @@ onUnmounted(() => {
       <div class="footer-main">
         <div class="footer-brand">
           <a href="#home" class="footer-wordmark"
-            ><span></span></a
+            ><span style="color: whitesmoke">ROS MONYCHEYSATTIA</span></a
           >
           <p>Computer Science student<br />building toward the web.</p>
         </div>
@@ -56,28 +56,33 @@ onUnmounted(() => {
             }}</a>
           </nav>
         </div>
-        <div class="footer-connect">
-          <span>CONNECT</span>
-          <p>Connect with me online.</p>
-          <div class="footer-socials">
-            <a href="https://github.com/sathyasatoru-del" aria-label="GitHub profile">
-              <font-awesome-icon :icon="['fab', 'github']" />
-            </a>
-            <a
-              href="https://www.facebook.com/share/19Gveg2ivD/?mibextid=wwXIfr"
-              aria-label="Facebook profile"
-            >
-              <font-awesome-icon :icon="['fab', 'facebook-f']" />
-            </a>
-            <button
-              ref="telegramTrigger"
-              type="button"
-              aria-label="Show Telegram QR code"
-              @click="openTelegramQr"
-            >
-              <font-awesome-icon :icon="['fab', 'telegram']" />
-            </button>
-          </div>
+        <div class="footer-socials">
+          <!-- GitHub -->
+          <a
+            href="https://github.com/sathyasatoru-del"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open GitHub in new tab">
+            <font-awesome-icon :icon="['fab', 'github']" />
+          </a>
+
+          <!-- Facebook -->
+          <a
+            href="https://www.facebook.com/share/19Gveg2ivD/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Facebook in new tab">
+            <font-awesome-icon :icon="['fab', 'facebook-f']" />
+          </a>
+
+          <!-- Telegram -->
+          <a
+            href="https://t.me/SATHYADONO"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Telegram in new tab">
+            <font-awesome-icon :icon="['fab', 'telegram']" />
+          </a>
         </div>
         <a class="back-top" href="#home"
           >Back to top <font-awesome-icon :icon="['fas', 'arrow-up']"
@@ -94,22 +99,19 @@ onUnmounted(() => {
     v-if="showTelegramQr"
     class="modal-backdrop"
     role="presentation"
-    @click.self="closeTelegramQr"
-  >
+    @click.self="closeTelegramQr">
     <section
       class="telegram-modal"
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="telegram-dialog-title"
-      aria-describedby="telegram-dialog-description"
-    >
+      aria-describedby="telegram-dialog-description">
       <button
         ref="telegramCloseButton"
         class="modal-close telegram-modal-close"
         type="button"
         aria-label="Close Telegram QR code"
-        @click="closeTelegramQr"
-      >
+        @click="closeTelegramQr">
         <font-awesome-icon :icon="['fas', 'xmark']" />
       </button>
       <p class="section-kicker">LET'S CONNECT</p>
@@ -120,14 +122,12 @@ onUnmounted(() => {
       <img
         class="telegram-qr"
         src="/images/telegram-qr.jpg"
-        alt="Telegram QR code for @SATHYADONO"
-      />
+        alt="Telegram QR code for @SATHYADONO" />
       <a
         class="telegram-profile-link"
         href="https://t.me/SATHYADONO"
         target="_blank"
-        rel="noopener noreferrer"
-      >
+        rel="noopener noreferrer">
         @SATHYADONO
       </a>
     </section>

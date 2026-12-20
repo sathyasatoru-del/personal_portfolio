@@ -82,7 +82,7 @@ button {
   --muted: #686868;
   --border: #e4e4df;
   --accent: #0e5cc2;
-  --lime: #c9f31d;
+  --lime: #0e65de;
   --soft: #efefe9;
 }
 .site-shell[data-theme='dark'] {
@@ -440,7 +440,7 @@ button {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #7ab800;
+  background: #9dea03;
 }
 .portrait-index {
   position: absolute;
@@ -1241,7 +1241,7 @@ button {
 }
 .back-top {
   align-self: start;
-  color: white;
+  color: rgb(255, 255, 255);
   border: 1px solid #555955;
   padding: 10px 12px;
   display: flex;
@@ -1742,7 +1742,7 @@ button {
   color: #0866ff;
 }
 .hero-socials a:nth-of-type(3) svg,
-.footer-socials button svg {
+.footer-socials a:nth-child(3) svg {
   color: #26a5e4;
 }
 .hero-socials a:hover svg,
@@ -1758,7 +1758,7 @@ button {
   color: #c026d3;
 }
 .visual-cross {
-  color: #7c3aed;
+  color: #0e5cc2;
 }
 .scroll-cue svg {
   color: #e07a18;

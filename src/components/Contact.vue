@@ -30,7 +30,7 @@ const submitForm = () => {
       <div class="contact-grid">
         <div class="contact-copy" data-reveal>
           <p class="section-kicker">Let's work together</p>
-          <h2>Have an idea?<br /><span>Let's talk.</span></h2>
+          <h2>Have an idea?<br /><p style="color:chartreuse">Let's talk.</p></h2>
           <p class="contact-lead">
             I'm always open to meeting new people, exploring ideas, and learning
             about opportunities to grow.

@@ -16,6 +16,6 @@ const imageLoaded = ref(false)
       </div>
     </div>
     <div class="portrait-caption"><span class="status-dot"></span> Available to learn & collaborate</div>
-    <div class="portrait-index"><i class="fa-solid fa-bars-staggered"></i></div>
+    <div class="portrait-index"></div>
   </div>
 </template>
