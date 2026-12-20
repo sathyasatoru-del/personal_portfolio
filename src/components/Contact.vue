@@ -4,6 +4,11 @@ import { reactive, ref } from 'vue';
 const form = reactive({ name: '', email: '', subject: '', message: '' });
 const errors = reactive({});
 const status = ref('');
+const openTelegramQr = (event) => {
+  window.dispatchEvent(
+    new CustomEvent('open-telegram-qr', { detail: event.currentTarget }),
+  );
+};
 const validate = () => {
   Object.keys(errors).forEach((key) => delete errors[key]);
   if (!form.name.trim()) errors.name = 'Please enter your name.';
@@ -30,7 +35,10 @@ const submitForm = () => {
       <div class="contact-grid">
         <div class="contact-copy" data-reveal>
           <p class="section-kicker">Let's work together</p>
-          <h2>Have an idea?<br /><p style="color:chartreuse">Let's talk.</p></h2>
+          <h2>
+            Have an idea?<br />
+            <p style="color: chartreuse">Let's talk.</p>
+          </h2>
           <p class="contact-lead">
             I'm always open to meeting new people, exploring ideas, and learning
             about opportunities to grow.
@@ -38,13 +46,21 @@ const submitForm = () => {
           <div class="contact-details">
             <div class="contact-detail">
               <span>EMAIL</span
-              ><a title="Email address to be added">sathyasatoru@gmail.com</a>
+              ><a href="mailto:sathyasatoru@gmail.com" title="Send me an email">
+                sathyasatoru@gmail.com
+                <font-awesome-icon
+                  :icon="['fas', 'arrow-up-right-from-square']"
+              />
+              </a>
             </div>
             <div class="contact-detail">
               <span>TELEGRAM & Phone Number</span
               ><a
                 href="https://t.me/SATHYADONO"
-                title="Telegram link to be added"
+                title="Show Telegram QR code"
+                aria-haspopup="dialog"
+                aria-controls="telegram-qr-dialog"
+                @click.prevent="openTelegramQr"
                 >012 829 114
                 <font-awesome-icon
                   :icon="['fas', 'arrow-up-right-from-square']"
@@ -54,7 +70,9 @@ const submitForm = () => {
               <span>GITHUB</span
               ><a
                 href="https://github.com/sathyasatoru-del"
-                title="GitHub link to be added"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub"
                 >sathyasatoru-del
                 <font-awesome-icon
                   :icon="['fas', 'arrow-up-right-from-square']"
@@ -64,7 +82,9 @@ const submitForm = () => {
               <span>FACEBOOK</span
               ><a
                 href="https://www.facebook.com/share/19Gveg2ivD/?mibextid=wwXIfr"
-                title="Facebook link to be added"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Facebook"
                 >SaThya dono<font-awesome-icon
                   :icon="['fas', 'arrow-up-right-from-square']"
               /></a>

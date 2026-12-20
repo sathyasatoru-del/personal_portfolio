@@ -12,9 +12,11 @@ const links = [
 
 const showTelegramQr = ref(false);
 const telegramTrigger = ref(null);
+const telegramReturnTarget = ref(null);
 const telegramCloseButton = ref(null);
 
-const openTelegramQr = async () => {
+const openTelegramQr = async (returnTarget = telegramTrigger.value) => {
+  telegramReturnTarget.value = returnTarget;
   showTelegramQr.value = true;
   document.body.classList.add('modal-open');
   await nextTick();
@@ -24,16 +26,22 @@ const openTelegramQr = async () => {
 const closeTelegramQr = () => {
   showTelegramQr.value = false;
   document.body.classList.remove('modal-open');
-  nextTick(() => telegramTrigger.value?.focus());
+  nextTick(() => telegramReturnTarget.value?.focus());
 };
 
 const handleDialogKeydown = (event) => {
   if (event.key === 'Escape' && showTelegramQr.value) closeTelegramQr();
 };
+const handleExternalTelegramQrOpen = (event) =>
+  openTelegramQr(event.detail);
 
-onMounted(() => window.addEventListener('keydown', handleDialogKeydown));
+onMounted(() => {
+  window.addEventListener('keydown', handleDialogKeydown);
+  window.addEventListener('open-telegram-qr', handleExternalTelegramQrOpen);
+});
 onUnmounted(() => {
   window.removeEventListener('keydown', handleDialogKeydown);
+  window.removeEventListener('open-telegram-qr', handleExternalTelegramQrOpen);
   document.body.classList.remove('modal-open');
 });
 </script>
@@ -76,13 +84,15 @@ onUnmounted(() => {
           </a>
 
           <!-- Telegram -->
-          <a
-            href="https://t.me/SATHYADONO"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Telegram in new tab">
+          <button
+            ref="telegramTrigger"
+            type="button"
+            aria-label="Show Telegram QR code"
+            aria-haspopup="dialog"
+            aria-controls="telegram-qr-dialog"
+            @click="openTelegramQr">
             <font-awesome-icon :icon="['fab', 'telegram']" />
-          </a>
+          </button>
         </div>
         <a class="back-top" href="#home"
           >Back to top <font-awesome-icon :icon="['fas', 'arrow-up']"
@@ -101,8 +111,9 @@ onUnmounted(() => {
     role="presentation"
     @click.self="closeTelegramQr">
     <section
+      id="telegram-qr-dialog"
       class="telegram-modal"
-      role="alertdialog"
+      role="dialog"
       aria-modal="true"
       aria-labelledby="telegram-dialog-title"
       aria-describedby="telegram-dialog-description">

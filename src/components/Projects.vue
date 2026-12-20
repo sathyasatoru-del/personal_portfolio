@@ -17,7 +17,7 @@ const markFailed = (id) => {
       <div class="projects-intro" data-reveal>
         <div>
           <p class="section-kicker">Selected work</p>
-          <h2>Projects with<br /><span>purpose & curiosity.</span></h2>
+          <h2>Projects with<br /><span>purpose / curiosity.</span></h2>
         </div>
         <p class="body-copy">
           A selection of work from my learning journey, where each project
