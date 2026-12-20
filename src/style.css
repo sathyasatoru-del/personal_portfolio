@@ -1118,14 +1118,15 @@ button {
   margin-bottom: 8px;
 }
 .form-row input,
-.form-row textarea {
+.form-row textarea,
+.form-row select {
   border: 1px solid var(--border);
   color: var(--ink);
   background: var(--paper);
   border-radius: 0;
   padding: 12px 13px;
   outline: 0;
-  font-size: 0.79rem;
+  font-size: 16px;
   resize: vertical;
   transition:
     border-color 0.2s,
@@ -1137,7 +1138,8 @@ button {
   opacity: 0.78;
 }
 .form-row input:focus,
-.form-row textarea:focus {
+.form-row textarea:focus,
+.form-row select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px #3457ff1a;
 }

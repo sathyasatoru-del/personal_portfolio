@@ -17,12 +17,6 @@ const imageLoaded = ref(false);
         :class="{ loaded: imageLoaded }"
         @load="imageLoaded = true"
         @error="imageFailed = true" />
-      <div
-        v-if="imageFailed || !imageLoaded"
-        class="portrait-placeholder"
-        aria-label="Profile photo placeholder">
-        <font-awesome-icon :icon="['fas', 'user']" />
-      </div>
     </div>
     <div class="portrait-caption">
       <span class="status-dot"></span> Available to learn & collaborate
