@@ -1,9 +1,11 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue';
 import ProfileImage from './ProfileImage.vue';
+import CvPreviewModal from './CvPreviewModal.vue';
 
 const roles = ['Frontend Developer', 'Backend Developer', 'Web Developer'];
 const typedRole = ref('');
+const showCvPreview = ref(false);
 let timer;
 
 onMounted(() => {
@@ -77,20 +79,20 @@ onUnmounted(() => {
         </p>
 
         <!-- Hero Buttons -->
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">
+        <div class="hero-actions flex-col sm:flex-row">
+          <a class="button button-primary w-full sm:w-auto" href="#projects">
             View my projects
             <font-awesome-icon :icon="['fas', 'arrow-right']" />
           </a>
 
-          <a
-            class="button button-outline"
-            href="/public/images/cv.jpg"
-            target="_blank"
-            rel="noopener noreferrer">
+          <button
+            class="button button-outline w-full sm:w-auto"
+            type="button"
+            @click="showCvPreview = true">
             Preview CV
             <font-awesome-icon :icon="['fas', 'eye']" />
-          </a>
+            <span><i class="fa-solid fa-up-right-from-square"></i></span>
+          </button>
         </div>
 
         <!-- Social Links -->
@@ -113,6 +115,10 @@ onUnmounted(() => {
           </a>
         </div>
       </div>
+
+      <CvPreviewModal
+        v-if="showCvPreview"
+        @close="showCvPreview = false" />
 
       <div class="hero-visual" data-reveal>
         <ProfileImage />
