@@ -56,7 +56,7 @@ onUnmounted(() => {
         class="flex shrink-0 flex-col gap-2 border-t border-[var(--border)] p-3 sm:flex-row sm:justify-end sm:gap-3 sm:p-4">
         <a
           class="button button-primary w-full justify-center sm:w-auto"
-          href="/public/images/Ros_Monycheysattia_cv.pdf"
+          href="/images/Ros_Monycheysattia_cv.pdf"
           download="Ros_Monycheysattia_cv.pdf">
           Download CV
           <font-awesome-icon :icon="['fas', 'download']" />
