@@ -1,9 +1,11 @@
 <script setup>
 import { reactive, ref } from 'vue';
 
+const formspreeEndpoint = 'https://formspree.io/f/mwlbrykz';
 const form = reactive({ name: '', email: '', subject: '', message: '' });
 const errors = reactive({});
 const status = ref('');
+const isSubmitting = ref(false);
 const openTelegramQr = (event) => {
   window.dispatchEvent(
     new CustomEvent('open-telegram-qr', { detail: event.currentTarget }),
@@ -19,10 +21,31 @@ const validate = () => {
   if (!form.message.trim()) errors.message = 'Please write a message.';
   return Object.keys(errors).length === 0;
 };
-const submitForm = () => {
-  status.value = validate()
-    ? 'Thanks! Your details passed validation. This demo has no backend, so the message was not sent.'
-    : 'Please review the highlighted fields and try again.';
+const submitForm = async (event) => {
+  status.value = '';
+  if (!validate()) {
+    status.value = 'Please review the highlighted fields and try again.';
+    return;
+  }
+
+  isSubmitting.value = true;
+  try {
+    const response = await fetch(formspreeEndpoint, {
+      method: 'POST',
+      body: new FormData(event.currentTarget),
+      headers: { Accept: 'application/json' },
+    });
+
+    if (!response.ok) throw new Error('Formspree submission failed');
+
+    Object.assign(form, { name: '', email: '', subject: '', message: '' });
+    status.value = 'Thanks for reaching out. Your message has been sent.';
+  } catch {
+    status.value =
+      'Your message could not be sent. Please try again or email sathyasatoru@gmail.com.';
+  } finally {
+    isSubmitting.value = false;
+  }
 };
 </script>
 
@@ -95,12 +118,14 @@ const submitForm = () => {
           class="contact-form"
           novalidate
           @submit.prevent="submitForm"
+          :aria-busy="isSubmitting"
           data-reveal>
           <div class="form-row">
             <label for="contact-name">Full name</label
             ><input
               id="contact-name"
               v-model="form.name"
+              name="name"
               autocomplete="name"
               placeholder="Your name"
               :aria-invalid="!!errors.name"
@@ -116,6 +141,7 @@ const submitForm = () => {
             ><input
               id="contact-email"
               v-model="form.email"
+              name="email"
               type="email"
               autocomplete="email"
               placeholder="you@example.com"
@@ -132,6 +158,7 @@ const submitForm = () => {
             ><input
               id="contact-subject"
               v-model="form.subject"
+              name="subject"
               placeholder="What would you like to discuss?"
               :aria-invalid="!!errors.subject"
               aria-describedby="error-subject" /><small
@@ -146,6 +173,7 @@ const submitForm = () => {
             ><textarea
               id="contact-message"
               v-model="form.message"
+              name="message"
               rows="4"
               placeholder="Tell me a little about it..."
               :aria-invalid="!!errors.message"
@@ -158,11 +186,15 @@ const submitForm = () => {
             >
           </div>
           <p v-if="status" class="form-status" role="status">{{ status }}</p>
-          <button class="button button-primary form-submit" type="submit">
-            Send message <font-awesome-icon :icon="['fas', 'arrow-right']" />
+          <button
+            class="button button-primary form-submit"
+            type="submit"
+            :disabled="isSubmitting">
+            {{ isSubmitting ? 'Sending…' : 'Send message' }}
+            <font-awesome-icon v-if="!isSubmitting" :icon="['fas', 'arrow-right']" />
           </button>
           <p class="form-note">
-            Frontend demonstration only · Messages are not sent.
+            Messages are delivered to my inbox through Formspree.
           </p>
         </form>
       </div>
