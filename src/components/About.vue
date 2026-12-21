@@ -7,6 +7,7 @@ const highlights = [
 </script>
 
 <template>
+  <div class="bg-"></div>
   <section id="about" class="section section-paper">
     <div class="wrap">
       <div class="section-topline"><span>01 / ABOUT</span><span>GET TO KNOW ME</span></div>

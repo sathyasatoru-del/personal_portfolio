@@ -85,11 +85,11 @@ onUnmounted(() => {
 
           <a
             class="button button-outline"
-            href="/images/cv.jpg"
+            href="/public/images/cv.jpg"
+            target="_blank"
             rel="noopener noreferrer">
-            Preview My CV
+            Preview CV
             <font-awesome-icon :icon="['fas', 'eye']" />
-            <span><i class="fa-solid fa-up-right-from-square"></i></span>
           </a>
         </div>
 
