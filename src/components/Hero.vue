@@ -85,10 +85,11 @@ onUnmounted(() => {
 
           <a
             class="button button-outline"
-            href="/cv.pdf"
-            download="Ros_Monycheysattia_CV.pdf">
-            Download CV
-            <font-awesome-icon :icon="['fas', 'download']" />
+            href="/images/cv.jpg"
+            rel="noopener noreferrer">
+            Preview My CV
+            <font-awesome-icon :icon="['fas', 'eye']" />
+            <span><i class="fa-solid fa-up-right-from-square"></i></span>
           </a>
         </div>
 
@@ -116,7 +117,9 @@ onUnmounted(() => {
       <div class="hero-visual" data-reveal>
         <ProfileImage />
 
-        <span class="visual-note note-bottom"> CSE STUDENT · RUPP-CAMBODIA </span>
+        <span class="visual-note note-bottom">
+          CSE STUDENT · RUPP-CAMBODIA
+        </span>
 
         <span class="visual-cross" aria-hidden="true">
           <i class="fa-solid fa-circle-nodes"></i>
