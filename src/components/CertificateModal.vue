@@ -59,16 +59,17 @@ onUnmounted(() => {
         </div>
       </div>
       <footer class="modal-actions">
-        <a
+        <!-- <a
           class="button button-outline"
           :href="certificate.file"
           target="_blank"
           rel="noopener noreferrer"
           >Open in new tab
           <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" /></a
-        ><a class="button button-primary" :href="certificate.file" download
+        > -->
+        <!-- <a class="button button-primary" :href="certificate.file" download
           >Download certificate <font-awesome-icon :icon="['fas', 'download']"
-        /></a>
+        /></a> -->
       </footer>
     </section>
   </div>

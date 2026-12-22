@@ -16,7 +16,7 @@ export const certificates = [
     institution: 'Add Institution',
     date: '2.5 Month Internship',
     description:
-      'Successfully completed an internship, gaining practical experience, improving technical skills, and developing professional knowledge in a real-world working environment.',
+      'Successfully completed an internship, gaining practical experience, improving technical skills, and developing professional knowledge in a real-world working environment. \n ',
     image: '/images/intern.jpg',
     file: '/images/intern.jpg',
     type: 'image',
@@ -38,7 +38,7 @@ export const certificates = [
     institution: 'Add Institution',
     date: '2026',
     description:
-      'Successfully completed a Vue.js course, learning component-based development, reactive data, and building interactive web applications.',
+      'Successfully completed a Vue.js course, learning component-based development, reactive data, and building interactive web applications. ',
     image: '/images/front.jpg',
     file: '/images/front.jpg',
     type: 'image',

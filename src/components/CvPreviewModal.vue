@@ -52,17 +52,16 @@ onUnmounted(() => {
           class="h-auto max-h-[calc(100dvh_-_14rem)] w-auto max-w-full object-contain sm:max-h-[calc(100dvh_-_11rem)]" />
       </div>
 
-      <footer
+      <!-- <footer
         class="flex shrink-0 flex-col gap-2 border-t border-[var(--border)] p-3 sm:flex-row sm:justify-end sm:gap-3 sm:p-4">
         <a
           class="button button-primary w-full justify-center sm:w-auto"
-          href="
-          /images/Ros_Monycheysattia_cv.pdf"
+          href="/images/Ros_Monycheysattia_cv.pdf"
           download="Ros_Monycheysattia_cv.pdf">
           Download CV
           <font-awesome-icon :icon="['fas', 'download']" />
         </a>
-      </footer>
+      </footer> -->
     </section>
   </div>
 </template>
