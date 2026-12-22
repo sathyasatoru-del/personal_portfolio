@@ -13,7 +13,7 @@ export const certificates = [
   {
     id: 2,
     title: 'Internship Certificate',
-    institution: 'Add Institution',
+    institution: 'Etec Center',
     date: '2.5 Month Internship',
     description:
       'Successfully completed an internship, gaining practical experience, improving technical skills, and developing professional knowledge in a real-world working environment. \n ',
@@ -24,7 +24,7 @@ export const certificates = [
   {
     id: 3,
     title: 'Certificate of Basic Java Programming',
-    institution: 'Add Institution',
+    institution: 'Etec Center',
     date: '2026',
     description:
       'Successfully completed a Basic Java programing course, learning fundamental programming concepts and Java syntax.',
@@ -35,7 +35,7 @@ export const certificates = [
   {
     id: 4,
     title: 'Certificate of Front-end course',
-    institution: 'Add Institution',
+    institution: 'Etec Center',
     date: '2026',
     description:
       'Successfully completed a Vue.js course, learning component-based development, reactive data, and building interactive web applications. ',
@@ -46,7 +46,7 @@ export const certificates = [
   {
     id: 5,
     title: 'Certificate of Basic C++',
-    institution: 'Add Institution',
+    institution: 'Etec Center',
     date: '2025',
     description:
       'Successfully completed a Basic C++ course, learning fundamental programming concepts, syntax, variables, loops, and functions.',
