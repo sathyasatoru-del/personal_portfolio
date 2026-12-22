@@ -4,6 +4,7 @@ import Navbar from './components/Navbar.vue'
 import Hero from './components/Hero.vue'
 import About from './components/About.vue'
 import Skills from './components/Skills.vue'
+import TechnicalSkills from './components/TechnicalSkills.vue'
 import Projects from './components/Projects.vue'
 import Certificates from './components/Certificates.vue'
 import Education from './components/Education.vue'
@@ -53,6 +54,7 @@ onUnmounted(() => {
       <Hero />
       <About />
       <Skills />
+      <TechnicalSkills />
       <Projects />
       <Certificates />
       <Education />
