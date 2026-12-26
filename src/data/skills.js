@@ -12,9 +12,9 @@ import {
   faFigma,
   faJava,
   faTailwindCss,
-} from '@fortawesome/free-brands-svg-icons';
+} from '@fortawesome/free-brands-svg-icons';        
 
-import {
+import {  
   faDatabase,
   faCode,
 } from '@fortawesome/free-solid-svg-icons';
